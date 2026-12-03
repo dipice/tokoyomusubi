@@ -217,6 +217,11 @@ a{color:inherit}
 .end .seal{width:132px;height:132px;margin:5vh auto 0;opacity:0;cursor:pointer}
 .end .seal.stamp{opacity:.92}
 .sekki{font-size:12px;letter-spacing:.3em;color:var(--ink-soft);margin-top:1.6em}
+.when{margin-top:11vh}
+.when-h{font-size:12px;letter-spacing:.3em;color:var(--ink-soft)}
+.when ul{list-style:none;margin:1.4em auto 0;max-width:30em;font-size:14.5px;letter-spacing:.1em;line-height:1.8}
+.when li{text-wrap:balance}
+.when li+li{margin-top:.75em}
 .stores{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:6vh}
 .stores a{text-decoration:none;border:1px solid var(--ink);padding:.8em 2em;letter-spacing:.18em;font-size:15px;
   transition:background .4s,color .4s}
@@ -249,6 +254,9 @@ html.w .word small{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;letter-s
 html.w .sheet h2{letter-spacing:.03em;font-weight:500}
 html.w .sheet .lead,html.w .sekki{letter-spacing:.04em;font-size:14px}
 html.w .stores a{letter-spacing:.08em}
+html.w .when-h{letter-spacing:.26em;text-transform:uppercase;font-size:11px}
+html.w .when ul{letter-spacing:.01em;font-size:15px;line-height:1.6}
+html.w .when li+li{margin-top:.8em}
 html.w footer{letter-spacing:.01em}
 
 html.zh body{font-family:"Songti TC","Noto Serif TC","PMingLiU","Hiragino Mincho ProN","Yu Mincho",serif}
@@ -374,6 +382,14 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
   <button class="film reveal" id="film" style="background-image:url(../assets/cm-poster.jpg)" aria-label="播放影片">
     <span class="play"></span>
   </button>
+  <div class="when reveal">
+    <p class="when-h">這樣的時候</p>
+    <ul>
+      <li>無法前往神社的日子，用手機參拜</li>
+      <li>新年的初詣，在家進行</li>
+      <li><span class="nb">想實際做做看，</span><span class="nb">記住參拜禮儀（二拜二拍手一拜）的時候</span></li>
+    </ul>
+  </div>
   <p class="stores reveal">
     <a href="https://apps.apple.com/app/id6756700198">App Store</a>
     <a href="https://play.google.com/store/apps/details?id=com.dicepixel.shrine_jp">Google Play</a>
