@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Tokoyo Musubi Shrine</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #E8E8E8;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('assets/sando_vga.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+        }
+        h1 {
+            color: #B22222;
+            border-bottom: 3px solid #B22222;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #5D4037;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #555;
+        }
+        a {
+            color: #B22222;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .last-updated {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        ul {
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .contact {
+            background-color: rgba(255, 249, 230, 0.5);
+            border-left: 4px solid #FFD700;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        .nav {
+            background-color: #B22222;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .nav a:hover {
+            text-decoration: underline;
+            color: #FFD700;
+        }
+        .highlight-box {
+            background-color: rgba(232, 245, 233, 0.5);
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            color: #888;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="./">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+        <a href="support.html">Support</a>
+        <a href="tokutei.html">特定商取引法</a>
+        <a href="account-deletion.html">Account Deletion</a>
+    </div>
+
+    <h1>Privacy Policy</h1>
+    <p class="last-updated">Last Updated: November 13, 2026</p>
+
+    <p>This Privacy Policy explains how Tokoyo Musubi Shrine handles information when you use this mobile application.</p>
+
+    <h2>1. Information Collected</h2>
+
+    <h3>1.1 Information You Provide</h3>
+    <p>You do not need to register your name or contact details. The app uses anonymous authentication (Firebase Authentication) and stores the following information linked to your anonymous user ID:</p>
+    <ul>
+        <li>Progress, balances, and records of purchases, worship, and omikuji</li>
+        <li>Readings, conversations with the girl, and reports</li>
+        <li>Records such as conversation counts and topic usage, to continue conversations and avoid repetition</li>
+    </ul>
+    <p>App preferences and settings are stored locally on your device.</p>
+    <p>Negikoto (your own prayer words) are stored on your device. When a reading is generated, the Negikoto in use is sent for that purpose, and its content may appear in the generated reading.</p>
+
+    <h2>2. Face Data</h2>
+    <div class="highlight-box">
+        <h3>What Face Data Is Collected</h3>
+        <p>This app uses on-device face detection to detect:</p>
+        <ul>
+            <li>Face position and head tilt (for bow detection)</li>
+            <li>Eye open/closed state (for prayer detection)</li>
+        </ul>
+        <p>This data is processed <strong>entirely on your device</strong> in real-time.</p>
+
+        <h3>How Face Data Is Used</h3>
+        <p>Face data is used solely to detect gestures during worship (bowing and prayer). It is not used for identification or any other purpose.</p>
+
+        <h3>Data Storage</h3>
+        <p>Face data is processed in memory only and is <strong>not stored on your device or any server</strong>.</p>
+
+        <h3>Data Retention</h3>
+        <p>Face data is <strong>discarded immediately</strong> after each frame is processed. No face data is retained.</p>
+
+        <h3>Third-Party Sharing</h3>
+        <p>Face data is <strong>not shared with any third parties</strong>. No images or facial feature data are transmitted to external servers.</p>
+
+    </div>
+
+    <h2>3. Third-Party Services</h2>
+
+    <h3>3.1 Face Detection Technologies</h3>
+    <p>This app uses the following technologies for on-device face detection. All processing occurs locally on your device.</p>
+
+    <h4>Apple ARKit (iOS)</h4>
+    <p>On iOS devices with TrueDepth camera (Face ID-enabled devices), the app uses Apple ARKit for high-precision face tracking. ARKit processes facial data entirely on your device.</p>
+    <ul>
+        <li><a href="https://developer.apple.com/documentation/arkit" target="_blank">ARKit Documentation</a></li>
+        <li><a href="https://www.apple.com/legal/privacy/" target="_blank">Apple Privacy Policy</a></li>
+    </ul>
+
+    <h4>Google MediaPipe (iOS devices without TrueDepth / Android)</h4>
+    <p>On iOS devices without a TrueDepth camera and on Android devices, this app uses Google's MediaPipe to detect head orientation and whether the eyes are open or closed.</p>
+    <p>Camera images and facial feature data are processed on your device. They are not stored on your device or on any server, and are not transmitted outside your device.</p>
+    <p>The MediaPipe SDK used in this app does not send performance or usage statistics to Google.</p>
+    <ul>
+        <li><a href="https://developers.google.com/edge/mediapipe/legal/tos" target="_blank">MediaPipe APIs Terms of Service</a></li>
+        <li><a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
+    </ul>
+
+    <h3>3.2 Apple App Store and Google Play</h3>
+    <p>App distribution and purchases are handled by the Apple App Store or Google Play, as applicable. Tokoyo Musubi Shrine does not store payment information.</p>
+    <ul>
+        <li><a href="https://www.apple.com/legal/privacy/" target="_blank">Apple Privacy Policy</a></li>
+        <li><a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
+    </ul>
+
+    <h3>3.3 Firebase Services</h3>
+    <p>This app uses Firebase (provided by Google) for the following purposes:</p>
+    <ul>
+        <li><strong>Firebase Authentication</strong>: Anonymous sign-in to sync your progress across sessions</li>
+        <li><strong>Cloud Firestore</strong>: Storing the information described in Section 1.1 in the cloud</li>
+        <li><strong>Firebase Remote Config</strong>: Delivering app configuration updates without requiring an app update</li>
+        <li><strong>Firebase Analytics</strong>: Understanding app usage patterns to improve the experience (opt-in only)</li>
+        <li><strong>Firebase Crashlytics</strong>: Collecting crash reports to improve app stability (opt-in only)</li>
+        <li><strong>Firebase Cloud Messaging</strong>: Managing notification tokens and settings and delivering push notifications about updates and announcements</li>
+    </ul>
+    <p>Firebase is used for anonymous authentication, storing the information described above, providing app features, deleting information after its retention period, and managing notification tokens and settings. Data is stored on Google's servers. Even with an anonymous ID, information you enter or purchase information may relate to an individual. For details, please refer to:</p>
+    <ul>
+        <li><a href="https://firebase.google.com/support/privacy" target="_blank">Firebase Privacy Policy</a></li>
+    </ul>
+
+    <p>To provide and troubleshoot app features, the server records technical logs such as processing times, model names, and token counts. These operational logs are recorded independently of the "Improvement Support" setting, separately from optional usage analytics and crash diagnostics.</p>
+
+    <h3>3.4 RevenueCat</h3>
+    <p>This app uses RevenueCat for subscription and in-app purchase management.</p>
+    <ul>
+        <li><strong>Purchase Processing</strong>: RevenueCat validates purchase receipts and manages subscription status</li>
+        <li><strong>User ID</strong>: Purchase information is linked to your user ID. Even with an anonymous ID, purchase information may relate to an individual.</li>
+        <li><strong>Subscription Restoration</strong>: Purchase history is stored on RevenueCat servers, enabling subscription restoration across reinstalls via the "Restore membership benefits" feature</li>
+    </ul>
+    <p>For details, please refer to:</p>
+    <ul>
+        <li><a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat Privacy Policy</a></li>
+    </ul>
+
+    <h3>3.5 AI Services</h3>
+    <p>The app uses Google Gemini for readings and the OpenAI API for conversations with the girl, including conversations after drawing an omikuji. Messages are used to generate and adjust responses to fit the flow of the conversation.</p>
+    <p>Gemini receives the words of the wish and omikuji. OpenAI receives the current message, relevant conversation history (including the girl's responses), and other information needed for the flow of the conversation. Depending on the conversation, the words of the wish and omikuji and the reading results are also sent. Please do not enter information that could identify a person, such as a name, address, or contact details. If you enter it, that information may also be sent.</p>
+    <p>Each provider may retain information under its own terms and privacy policies. This retention is separate from deletion by the app.</p>
+    <ul>
+        <li><a href="https://ai.google.dev/gemini-api/terms" target="_blank">Gemini API Additional Terms of Service</a></li>
+        <li><a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank">OpenAI API Data Controls</a></li>
+    </ul>
+
+    <h2>4. Your Privacy Choices</h2>
+
+    <h3>Improvement Support</h3>
+    <p>You can change your participation in usage analytics and crash diagnostics through the "Improvement Support" option in Settings. Information needed to provide features such as authentication, purchases, notifications, and AI generation is handled separately from this setting.</p>
+
+    <h3>Camera Permission</h3>
+    <p>You may control camera access through your device settings. If camera access is disabled, gesture-based features will be unavailable.</p>
+
+    <h3>Photo Library Permission</h3>
+    <p>When you save a Kotonoha Fortune result as an image, the app asks for permission to add photos to your photo library. The app only adds the image you choose to save; it does not read your photos. The image is created on your device and is not uploaded. You may control this permission through your device settings.</p>
+
+    <h2>5. Data Retention</h2>
+    <p>Local app data is stored on your device and will be removed when you uninstall the app.</p>
+    <p>The text of readings and conversations is deleted by a scheduled process after 24 hours have elapsed from the start of each respective processing operation. This includes the words of the wish and omikuji and the reading results. Adding messages does not extend the retention period. Deletion may be delayed depending on processing conditions.</p>
+    <p>Text and additional details submitted in a report are retained for 90 days from submission for review and improvement, then deleted by a scheduled process. A copy included in a report is retained for this period even after the regular reading or conversation text is deleted.</p>
+    <p>The operator may review the content of conversations or reports only when necessary to investigate a problem or respond to a report.</p>
+    <p>Conversation records other than the text are retained separately, linked to your anonymous account, to continue conversations and avoid repetition. They are not all deleted as part of the 24-hour text deletion. Other data, such as balances and worship records, is also retained in association with your anonymous account. These records are deleted when you delete your account and its data, as described below.</p>
+    <p>AI providers may retain information separately, as described in Section 3.5.</p>
+
+    <h3 id="account-deletion">Account Deletion and Records Kept After Deletion</h3>
+    <p>You can request deletion of your account and associated data in the app from "Shrine Office" → "Information" → "Contact &amp; reports" → "Delete account." For the steps and what is deleted, please see <a href="account-deletion.html">Account and Data Deletion</a>. If you cannot make a request from the app, you can also request deletion by email, as described on that page. If we cannot identify your account, we may be unable to delete it.</p>
+    <p>Once your request is accepted, the records on your device are deleted immediately and the account can no longer be used. Records on our servers are reviewed and deleted by the operator, usually within a few days to one month of your request. A request cannot be withdrawn, and deleted data cannot be restored.</p>
+    <p>After deletion, the following records are kept:</p>
+    <ul>
+        <li>Records of the deletion request and its handling: kept for 90 days after completion, then deleted in turn.</li>
+        <li>Processing results that do not include information identifying you: kept for one year, then deleted in turn.</li>
+        <li>The minimum records needed to prevent a deleted account's records from being recreated and purchases from being applied twice: kept without a set retention period.</li>
+    </ul>
+    <p>If the consistency of purchase information cannot be confirmed, customer and purchase information may remain with RevenueCat, our purchase management service, to prevent purchases from being applied incorrectly. In that case, some Monthly Musubi membership benefits may not carry over to a new account.</p>
+    <p>Records remaining on other devices, and images or files you have saved, cannot be deleted remotely. Backups and similar copies follow each service's retention and recovery procedures; immediate deletion of all copies is not guaranteed.</p>
+    <p>Purchase records held by the App Store and Google Play cannot be deleted from the app. For retention by AI providers, please see Section 3.5.</p>
+
+    <h2>6. International Data Handling</h2>
+    <p>Third-party services may process data in countries outside your own, including the United States, in accordance with their privacy policies.</p>
+
+    <h2>7. Security</h2>
+    <p>Reasonable technical measures are taken to protect data handled by the app. However, no system can guarantee absolute security.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>This Privacy Policy may be updated from time to time. The "Last Updated" date will reflect any changes.</p>
+
+    <h2>9. Contact</h2>
+    <div class="contact">
+        <p>If you have questions about this Privacy Policy, please contact:</p>
+        <p><strong>Email:</strong> <a href="mailto:support@tokoyomusubi.com">support@tokoyomusubi.com</a></p>
+    </div>
+
+    <div class="footer">
+        <img src="assets/tokoyomusubi_shrine_singaku.png" alt="Tokoyo Musubi Shrine" style="width: 80px; margin-bottom: 10px;">
+        <p style="margin: 5px 0;">Tokoyo Musubi Shrine</p>
+    </div>
+
+</body>
+</html>

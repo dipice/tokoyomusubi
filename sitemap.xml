@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dipice.github.io/tokoyomusubi/</loc></url>
-  <url><loc>https://dipice.github.io/tokoyomusubi/ja/</loc></url>
-  <url><loc>https://dipice.github.io/tokoyomusubi/zh-TW/</loc></url>
-  <url><loc>https://dipice.github.io/tokoyomusubi/id/</loc></url>
-  <url><loc>https://dipice.github.io/tokoyomusubi/es/</loc></url>
-  <url><loc>https://dipice.github.io/tokoyomusubi/th/</loc></url>
-  <url><loc>https://dipice.github.io/tokoyomusubi/de/</loc></url>
-  <url><loc>https://dipice.github.io/tokoyomusubi/fr/</loc></url>
-  <url><loc>https://dipice.github.io/tokoyomusubi/pl/</loc></url>
-  <url><loc>https://dipice.github.io/tokoyomusubi/pt/</loc></url>
-  <url><loc>https://dipice.github.io/tokoyomusubi/ms/</loc></url>
+  <url><loc>https://tokoyomusubi.com/</loc></url>
+  <url><loc>https://tokoyomusubi.com/ja/</loc></url>
+  <url><loc>https://tokoyomusubi.com/zh-TW/</loc></url>
+  <url><loc>https://tokoyomusubi.com/id/</loc></url>
+  <url><loc>https://tokoyomusubi.com/es/</loc></url>
+  <url><loc>https://tokoyomusubi.com/th/</loc></url>
+  <url><loc>https://tokoyomusubi.com/de/</loc></url>
+  <url><loc>https://tokoyomusubi.com/fr/</loc></url>
+  <url><loc>https://tokoyomusubi.com/pl/</loc></url>
+  <url><loc>https://tokoyomusubi.com/pt/</loc></url>
+  <url><loc>https://tokoyomusubi.com/ms/</loc></url>
+  <url><loc>https://tokoyomusubi.com/privacy-policy.html</loc></url>
+  <url><loc>https://tokoyomusubi.com/terms-of-service.html</loc></url>
+  <url><loc>https://tokoyomusubi.com/support.html</loc></url>
+  <url><loc>https://tokoyomusubi.com/tokutei.html</loc></url>
+  <url><loc>https://tokoyomusubi.com/account-deletion.html</loc></url>
 </urlset>
