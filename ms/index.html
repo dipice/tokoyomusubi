@@ -103,11 +103,23 @@ a{color:inherit}
   transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--s,1));transform-origin:50% 50%;will-change:transform}
 .phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
   transition:opacity 1s ease;transform:scale(1.04)}
-.phone img.on{opacity:1;animation:drift 6s linear both}
+.phone img.on{opacity:1}
+/* 消えていく画像も寄りを続ける（外すと1.04へ戻って一瞬引いて見える） */
+.phone img.on,.phone img.out{animation:drift 6s linear both}
 @keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12)}}
+/* スタンプが紙に着く瞬間（.6sの55%）に画面の中身が少し沈んで戻る */
+.screen{position:absolute;inset:0}
+.screen.thud{animation:thud 1s both}
+@keyframes thud{
+  0%,33%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  40%{transform:scale(.975)}
+  100%{transform:none;animation-timing-function:ease-out}}
 .hero .seal{position:absolute;z-index:3;right:-74px;bottom:8%;width:96px;height:96px}
 .seal{background:var(--seal,var(--spring));-webkit-mask:var(--img) center/contain no-repeat;mask:var(--img) center/contain no-repeat}
 .seal.stamp{animation:stamp .6s both}
+/* 次のスタンプまで、前のスタンプは画面のフェードに合わせて薄れる */
+.seal.lift{animation:lift .5s ease both}
+@keyframes lift{from{opacity:.92;transform:rotate(var(--rot,-5deg))}to{opacity:0;transform:rotate(var(--rot,-5deg))}}
 @keyframes stamp{
   0%{opacity:0;transform:scale(1.36) rotate(calc(var(--rot,-5deg) - 4deg));filter:blur(3px);animation-timing-function:cubic-bezier(.45,0,.85,.35)}
   55%{opacity:.8;transform:scale(1) rotate(var(--rot,-5deg));filter:blur(0);animation-timing-function:ease-out}
@@ -382,10 +394,12 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
     <p class="yomi fade">Tokoyo Musubi Shrine</p>
     <div class="device">
       <div class="phone" id="phone">
-        <img src="../assets/torii_poster.jpg" alt="Skrin Gerbang Torii" class="on">
-        <img src="../assets/sando.jpg" alt="Skrin Laluan Pendekatan">
-        <img src="../assets/juyosho.jpg" alt="Skrin Pejabat Shrine">
-        <img src="../assets/honden.jpg" alt="Skrin Haiden">
+        <div class="screen" id="screen">
+          <img src="../assets/torii_poster.jpg" alt="Skrin Gerbang Torii" class="on">
+          <img src="../assets/sando.jpg" alt="Skrin Laluan Pendekatan">
+          <img src="../assets/juyosho.jpg" alt="Skrin Pejabat Shrine">
+          <img src="../assets/honden.jpg" alt="Skrin Haiden">
+        </div>
       </div>
       <div class="seal fade" id="heroSeal" aria-hidden="true"></div>
     </div>
@@ -537,13 +551,30 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
   /* 押すたびに傾きを少し変える（アプリの手帖と同じ幅） */
   const MAX_TILT = 15;
   const tilt = el => el.style.setProperty('--rot', ((Math.random() * 2 - 1) * MAX_TILT).toFixed(1) + 'deg');
-  function setBeat(i) {
-    shots.forEach((s, k) => s.classList.toggle('on', k === i));
-    heroSeal.style.setProperty('--img', sealImg(beats[i][0]));
-    heroSeal.style.setProperty('--seal', `var(${beats[i][1]})`);
-    tilt(heroSeal); heroSeal.classList.remove('stamp'); void heroSeal.offsetWidth; heroSeal.classList.add('stamp');
+  const screen = document.getElementById('screen');
+  /* 画面のフェード（1s）が終わってからスタンプを押す */
+  const HIT_DELAY = 1000;
+  let hitTimer = 0;
+  function setBeat(i, thud = true) {
+    shots.forEach((s, k) => {
+      if (k === i) {
+        if (s.classList.contains('out')) { s.classList.remove('out'); s.style.animation = 'none'; void s.offsetWidth; s.style.animation = ''; }
+        s.classList.add('on');
+      } else if (s.classList.contains('on')) { s.classList.replace('on', 'out'); }
+      else s.classList.remove('out');
+    });
+    clearTimeout(hitTimer);
+    const hit = () => {
+      heroSeal.style.setProperty('--img', sealImg(beats[i][0]));
+      heroSeal.style.setProperty('--seal', `var(${beats[i][1]})`);
+      tilt(heroSeal); heroSeal.classList.remove('stamp', 'lift'); void heroSeal.offsetWidth; heroSeal.classList.add('stamp');
+      if (!still && thud) { screen.classList.remove('thud'); void screen.offsetWidth; screen.classList.add('thud'); }
+    };
+    if (!thud || still) return hit();
+    heroSeal.classList.replace('stamp', 'lift');
+    hitTimer = setTimeout(hit, HIT_DELAY);
   }
-  setBeat(0);
+  setBeat(0, false);
   if (!still) setInterval(() => {
     if (parseFloat(hero.style.getPropertyValue('--q') || 0) > .015) { if (beat !== 0) setBeat(beat = 0); return; }
     setBeat(beat = (beat + 1) % 4);
