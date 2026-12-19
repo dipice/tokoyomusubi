@@ -1,0 +1,24 @@
+/* アクセス解析の選択 */
+#analytics-choice{
+  position:fixed;z-index:40;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));
+  width:min(410px,calc(100% - 32px));max-height:75svh;overflow:auto;
+  background:linear-gradient(130deg,var(--paper-hi),var(--paper));color:var(--ink);
+  padding:16px 20px;border:1px solid #b39967;border-radius:10px;box-shadow:0 6px 30px #19140838;
+  font-size:14px;line-height:1.65;visibility:hidden;opacity:0;transform:translateY(6px);
+  transition:opacity .45s,transform .45s var(--ease),visibility .45s}
+#analytics-choice.open{opacity:1;visibility:visible;transform:none}
+#analytics-choice h2{font-size:16px;letter-spacing:.08em;margin-bottom:4px}
+#analytics-choice a{font-size:13px;color:var(--ink-soft);text-underline-offset:3px}
+#analytics-choice div{display:flex;gap:10px;margin-top:10px}
+#analytics-choice button{flex:1;font:inherit;min-height:44px;cursor:pointer;border-radius:5px;
+  background:transparent;color:var(--ai);border:1px solid var(--ai)}
+#analytics-choice button:last-child{color:var(--paper-hi);background:var(--ai)}
+#analytics-settings{font:inherit;color:inherit;background:none;border:none;text-decoration:underline;cursor:pointer}
+@media(max-width:899px){
+  #analytics-choice{right:10px;width:calc(100% - 20px);padding:12px 15px;bottom:auto;top:calc(10px + env(safe-area-inset-top))}
+
+}
+
+#analytics-choice button[aria-pressed="true"]::before{content:"✓ "}
+#analytics-choice:not(.open){pointer-events:none}
+#analytics-choice{overflow-wrap:anywhere}

@@ -56,7 +56,7 @@ a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* ───────── 題字（最初の画面） ───────── */
-.first{height:430vh !important;--z:clamp(0,calc(var(--q,0) / .2),1);--x:clamp(0,calc((var(--q,0) - .19) / .07),1)}
+.first{height:340vh !important;--z:clamp(0,calc(var(--q,0) / .2),1);--x:clamp(0,calc((var(--q,0) - .19) / .07),1)}
 .hero{position:absolute;inset:0;z-index:9;color:var(--ink);opacity:calc(1 - var(--x));
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.2vh;
   background:radial-gradient(120% 90% at 50% 35%,var(--paper-hi),var(--paper) 70%,#e4ddd0)}
@@ -117,8 +117,29 @@ a{color:inherit}
   transform-origin:top;animation:cue 2.4s 2.6s ease-in-out infinite both}
 @keyframes cue{0%{transform:scaleY(0);opacity:0}40%{transform:scaleY(1);opacity:.7}100%{transform:scaleY(1) translateY(18px);opacity:0}}
 
+/* 言語選択の下に題字の位置を確保し、ブラウザのバーが出ていても収める。 */
+@media (max-width:899px){
+  .hero{padding-top:calc(max(14px,env(safe-area-inset-top)) + 44px);
+    justify-content:safe center;gap:clamp(9px,2.4svh,22px)}
+  .hero .title{flex:none;width:min(74vw,49svh)}
+  .hero .phone{height:min(38svh,360px)}
+  .langlist{max-height:calc(100svh - 65px - env(safe-area-inset-top));overflow-y:auto}
+}
+@media (max-width:899px) and (max-height:700px){
+  .hero{gap:1.9svh;padding-bottom:calc(var(--gap) + 40px)}
+  .hero .phone{height:31svh}
+  .hero .stores.mini a{padding-inline:1em}
+}
+@media (max-width:899px) and (max-height:500px) and (orientation:landscape){
+  .hero{padding:0 44% var(--gap) 0;gap:2svh}
+  .hero .device{position:absolute;left:70%;top:calc((100% - var(--gap)) / 2);translate:-50% -50%}
+  .hero .phone{height:62svh}
+  .hero .title{width:44vw}
+  .hero .cue{display:none}
+}
+
 /* ───────── 場面（鳥居・参道・授与所・拝殿） ───────── */
-.scene{height:230vh;position:relative;color:#fbf6ea}
+.scene{height:280vh;position:relative;color:#fbf6ea}
 .scene{--gap:0px}
 @supports (height:100lvh){.scene{--gap:calc(100lvh - 100svh)}}
 .scene .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--ai-deep)}
@@ -127,10 +148,10 @@ a{color:inherit}
 .scene .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(22,33,61,.55),rgba(13,20,40,.8))}
 .scene .frame{position:absolute;inset:0;overflow:hidden}
 .scene .frame>img,.scene .frame>video{width:100%;height:100%;object-fit:cover;
-  transform:scale(calc(1.02 + var(--q,0) * .1));will-change:transform}
+  transform:scale(calc(1.02 + var(--advance,0) * var(--zoom,.16)));will-change:transform}
 .scene .frame::after{content:"";position:absolute;inset:0;
   background:linear-gradient(to top,rgba(13,20,40,.92) 0,rgba(13,20,40,.55) 26%,transparent 56%)}
-.copy{position:absolute;left:0;right:0;bottom:var(--gap);padding:0 28px max(3.5svh,26px);max-width:560px}
+.copy{position:absolute;z-index:2;left:0;right:0;bottom:var(--gap);padding:0 28px max(3.5svh,26px);max-width:560px}
 .copy>*{opacity:0;transform:translateY(16px);filter:blur(6px);
   transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
 .on .copy>*{opacity:1;transform:none;filter:none}
@@ -160,10 +181,10 @@ a{color:inherit}
 .veil-out .veil{opacity:clamp(0,calc((var(--q,0) - .9) / .09),1)}
 
 /* 拝殿：目を閉じる → 授与所：目を開ける */
-.honden{height:560vh;--lid:clamp(0,calc((var(--q,0) - .4) / .13),1);
-  --word:calc(clamp(0,calc((var(--q,0) - .55) / .05),1) - clamp(0,calc((var(--q,0) - .92) / .05),1))}
-.juyosho{height:400vh;--lid:calc(1 - clamp(0,calc((var(--q,0) - .02) / .12),1));--word:0;
-  --wake:clamp(0,calc((var(--q,0) - .9) / .09),1)}
+.honden{height:450vh;--lid:clamp(0,calc((var(--q,0) - .46) / .12),1);
+  --word:calc(clamp(0,calc((var(--q,0) - .58) / .05),1) - clamp(0,calc((var(--q,0) - .89) / .11),1))}
+.juyosho{height:320vh;--lid:calc(1 - clamp(0,calc((var(--q,0) - .02) / .12),1));--word:0;
+  --wake:clamp(0,calc((var(--q,0) - .95) / .05),1)}
 .lid{position:absolute;left:0;right:0;height:62%;z-index:3;pointer-events:none}
 .lid.t{top:0;background:linear-gradient(var(--dusk) 78%,transparent);transform:translateY(calc((var(--lid) - 1) * 100%))}
 .lid.b{bottom:0;background:linear-gradient(to top,var(--dusk) 78%,transparent);transform:translateY(calc((1 - var(--lid)) * 100%))}
@@ -181,9 +202,56 @@ a{color:inherit}
 .wake{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:var(--wake);
   background:radial-gradient(120% 90% at 50% 35%,var(--paper-hi),var(--paper) 70%)}
 
+/* スクロールに合わせて進む。冒頭のスマホが広がりきってから鳥居へ。 */
+@media (prefers-reduced-motion:no-preference){
+  .first{--advance:clamp(0,(var(--q,0) - .26) / .74,1);--zoom:.13}
+  .sando{--advance:var(--q,0);--zoom:.23}
+  .honden{--advance:clamp(0,var(--q,0) / .58,1);--zoom:.24;
+    --gather:clamp(0,(var(--q,0) - .58) / .42,1)}
+  .juyosho{--advance:var(--q,0);--zoom:.12}
+  .honden .frame video{transform-origin:50% 18%}
+  /* 画像のズームとは別に、文章が読める区間を通して上に送る。 */
+  .scene .copy{
+    transform:translateY(calc((.5 - var(--read,0)) * 16svh))}
+  .scene.on .copy>:nth-child(2){transition-delay:.08s}
+  .scene.on .copy>:nth-child(3){transition-delay:.16s}
+  .scene.on .copy>:nth-child(4){transition-delay:.24s}
+  @media (max-width:899px){
+    .scene .copy{
+      transform:translateY(calc(-1 * var(--read,0) * min(16svh, max(0px, 88svh - 100%))));
+      text-shadow:0 1px 6px rgba(8,16,32,.8)}
+    .scene .frame::after{
+      background:linear-gradient(to top,rgba(13,20,40,.94),rgba(13,20,40,.66) 34%,transparent 70%);
+      transform:scaleY(calc(1 + var(--read,0) * .24));transform-origin:bottom}
+  }
+  .sando .fog-bank::before,.sando .fog-bank::after{
+    content:"";display:block;position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 68% 28% at 30% 53%,#dceaf956,transparent);
+    transform:translateX(calc(var(--advance) * -46%))}
+  .sando .fog-bank::after{
+    background:radial-gradient(ellipse 58% 23% at 68% 44%,#eaf4ff48,transparent);
+    transform:translateX(calc(var(--advance) * 47%))}
+  .honden .motes{transform:scale(calc(1.18 - var(--gather) * .73))}
+  .honden .word{transform:translateY(calc((.5 - var(--gather)) * 14svh)) scale(calc(.92 + var(--gather) * .16))}
+  .honden .glow{transform:scale(calc(.65 + var(--gather) * .85))}
+  /* 授与所の上端が画面内にある間は、閉眼時の暗さから映像へつなぐ。 */
+  .juyosho .stage::after{
+    content:"";position:absolute;inset:0 0 auto;height:42%;z-index:1;pointer-events:none;
+    background:linear-gradient(var(--dusk) 2%,rgba(23,15,10,.96) 12%,rgba(23,15,10,.5) 48%,rgba(23,15,10,.08) 82%,transparent);
+    opacity:clamp(0,calc((.44 - var(--q,0)) / .13),1)}
+  .juyosho .techo{
+    --reveal:clamp(0,(var(--q,0) - .12) / .58,1);
+    translate:0 calc((1 - var(--reveal)) * 5svh);
+    scale:calc(.78 + var(--reveal) * .22);
+    rotate:calc((var(--reveal) - 1) * 7deg)}
+}
+
 /* ───────── 霧（場面のつなぎ目に付いて動く） ───────── */
-.mist{--fog:#131c33;position:absolute;left:0;top:-38vh;top:-38lvh;width:100%;height:76vh;height:76lvh;z-index:20;pointer-events:none;overflow:hidden;
+.mist{--fog:#131c33;position:absolute;left:0;top:-38vh;top:-38lvh;width:100%;height:76vh;height:76lvh;z-index:1;pointer-events:none;overflow:hidden;
   -webkit-mask-image:linear-gradient(transparent,#000 34%,#000 66%,transparent);mask-image:linear-gradient(transparent,#000 34%,#000 66%,transparent)}
+/* 各stageの内側で霧を上下に分け、説明を手前に保つ。 */
+.mist.incoming{transform:translateY(var(--mist-in,0px))}
+.mist.outgoing{top:100%;transform:translateY(calc(-50% + var(--mist-out,100vh)))}
 .mist::before,.mist::after{content:"";position:absolute;inset:0 -50%;
   background:
     radial-gradient(40% 46% at 20% 50%,var(--fog) 30%,transparent 72%),
@@ -289,13 +357,15 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
   .title .main{opacity:1}
 }
 </style>
+<link rel="stylesheet" href="../assets/site-analytics.css">
+<script defer src="../assets/site-analytics.js"></script>
 </head>
 <body>
 
 
 <main>
 <!-- 題字 → 鳥居（スマホが広がって、そのまま鳥居の前になる） -->
-<section class="scene first" data-track data-on=".3">
+<section class="scene first" data-track data-on=".27">
   <div class="stage">
     <header class="hero">
     <details class="langpick fade">
@@ -325,6 +395,7 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
     </header>
     <div class="bg" style="background-image:url(../assets/torii_poster.jpg)"></div>
     <div class="frame"><video src="../assets/torii_loop.mp4" poster="../assets/torii_poster.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="mist outgoing" aria-hidden="true"></div>
     <div class="copy">
       <p class="place">Brama Torii</p>
       <h2>Przyjdź,<br>kiedy zechcesz.</h2>
@@ -335,11 +406,12 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
 </section>
 
 <!-- 参道 -->
-<section class="scene flip" data-track data-seam>
-  <div class="mist" aria-hidden="true"></div>
+<section class="scene sando flip" data-track data-seam>
   <div class="stage">
+    <div class="mist incoming" aria-hidden="true"></div>
     <div class="bg" style="background-image:url(../assets/sando.jpg)"></div>
-    <div class="frame"><img src="../assets/sando.jpg" alt="Ścieżka podejścia we mgle" loading="lazy"></div>
+    <div class="frame"><img src="../assets/sando.jpg" alt="Ścieżka podejścia we mgle" loading="lazy"><span class="fog-bank" aria-hidden="true"></span></div>
+    <div class="mist outgoing" aria-hidden="true"></div>
     <div class="copy">
       <p class="place">Ścieżka podejścia</p>
       <h2>Za mgłą —<br>Haiden.</h2>
@@ -350,9 +422,9 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
 </section>
 
 <!-- 拝殿 -->
-<section class="scene honden" data-track data-seam data-off=".36">
-  <div class="mist" aria-hidden="true"></div>
+<section class="scene honden" data-track data-seam data-off=".49">
   <div class="stage">
+    <div class="mist incoming" aria-hidden="true"></div>
     <div class="bg" style="background-image:url(../assets/honden.jpg)"></div>
     <div class="frame"><video src="../assets/honden_loop.mp4" poster="../assets/honden_poster.jpg" muted loop playsinline preload="none"></video></div>
     <div class="copy">
@@ -369,7 +441,7 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
 </section>
 
 <!-- 授与所 -->
-<section class="scene juyosho flip" data-track data-on=".15" data-off=".9">
+<section class="scene juyosho flip" data-track data-on=".20" data-off=".97">
   <div class="stage">
     <div class="bg" style="background-image:url(../assets/juyosho.jpg)"></div>
     <div class="frame"><video src="../assets/juyosho_loop.mp4" poster="../assets/juyosho_poster.jpg" muted loop playsinline preload="none"></video></div>
@@ -422,11 +494,21 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
     <a href="https://tokoyomusubi.com/terms-of-service.html">Regulamin</a>
     <a href="https://tokoyomusubi.com/privacy-policy.html">Polityka prywatności</a>
     <a href="https://tokoyomusubi.com/tokutei.html">Informacje handlowe (Japonia)</a>
+    <button hidden id="analytics-settings" aria-controls="analytics-choice">Ustawienia analityki</button>
   </nav>
   <p>Tokoyui Shrine</p>
   <p class="aka">Tokoyo Musubi Shrine 常世結神社</p>
   <nav class="langs" aria-label="Language"><a href="../" lang="en" data-lang="en">English</a><a href="../ja/" lang="ja" data-lang="ja">日本語</a><a href="../zh-TW/" lang="zh-Hant" data-lang="zh-TW">繁體中文</a><a href="../id/" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../es/" lang="es" data-lang="es">Español</a><a href="../th/" lang="th" data-lang="th">ไทย</a><a href="../de/" lang="de" data-lang="de">Deutsch</a><a href="../fr/" lang="fr" data-lang="fr">Français</a><a href="../pl/" lang="pl" data-lang="pl" aria-current="page">Polski</a><a href="../pt/" lang="pt" data-lang="pt">Português</a><a href="../ms/" lang="ms" data-lang="ms">Bahasa Melayu</a></nav>
 </footer>
+<aside id="analytics-choice" aria-labelledby="analytics-title" inert>
+  <h2 id="analytics-title">Pomóż nam ulepszyć stronę</h2>
+  <p>Czy możemy używać plików cookie Google Analytics do pomiaru odsłon i kliknięć w linki do sklepów z aplikacjami?</p>
+  <a href="../privacy-policy.html#website" target="_blank" rel="noopener">Polityka prywatności</a>
+  <div>
+    <button data-choice="denied">Odrzuć</button>
+    <button data-choice="granted">Zezwól</button>
+  </div>
+</aside>
 
 
 <script>
@@ -450,7 +532,7 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
     geo = { dx: (f.left + f.width / 2) - (p.left + p.width / 2), dy: (f.top + f.height / 2) - (p.top + p.height / 2),
             s: wide ? f.height / p.height : Math.max(f.width / p.width, f.height / p.height) * 1.02 };
   }
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const ease = t => t * (1.5 - .5 * t);
   let beat = 0;
   /* 押すたびに傾きを少し変える（アプリの手帖と同じ幅） */
   const MAX_TILT = 15;
@@ -472,11 +554,18 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
   let ticking = false;
   function frame() {
     ticking = false;
-    const vh = innerHeight;
+    const vh = firstStage.getBoundingClientRect().height;
     for (const el of tracks) {
       const r = el.getBoundingClientRect();
       if (r.bottom < -vh || r.top > vh * 2) continue;
-      const q = clamp(-r.top / (r.height - vh));
+      // 固定中も境界との距離に合わせ、隣り合う霧を同じ位置に揃える。
+      if (el.hasAttribute('data-seam')) el.style.setProperty('--mist-in', Math.min(0, r.top) + 'px');
+      if (el === hero || el.classList.contains('sando')) {
+        el.style.setProperty('--mist-out', Math.max(0, r.bottom - vh) + 'px');
+      }
+      // 暗転したまま一画面進む間をなくし、授与所が下から入る途中で目を開ける。
+      const entry = el.classList.contains('juyosho') ? vh * .78 : 0;
+      const q = clamp((entry - r.top) / (r.height - vh + entry));
       el.style.setProperty('--q', q.toFixed(4));
       if (el === hero) {
         if (q > .015 && beat !== 0) setBeat(beat = 0);
@@ -486,7 +575,12 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
       }
       if (el.classList.contains('scene')) {
         const on = parseFloat(el.dataset.on || .06), off = parseFloat(el.dataset.off || 2);
-        el.classList.toggle('on', q > on && q < off);
+        const seam = el.hasAttribute('data-seam');
+        const start = seam ? 0 : on;
+        const end = Math.min(off, 1);
+        el.style.setProperty('--read', clamp((q - start) / (end - start)).toFixed(4));
+        const entered = seam ? r.top < vh * .30 : q > on;
+        el.classList.toggle('on', entered && q < off);
       }
     }
   }
