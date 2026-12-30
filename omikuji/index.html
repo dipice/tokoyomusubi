@@ -95,7 +95,7 @@ h1 small{display:block;font-size:.4em;line-height:1.5;letter-spacing:.12em;paddi
 .fumi p b:last-child{left:24%;bottom:6%}
 
 /* 引くまで */
-.hiku{padding:76px 22px 84px;background:var(--paper)}
+.hiku{padding:76px 22px 40px;background:var(--paper)}
 .naka{max-width:31em}
 .naka h2{font-size:clamp(23px,6.6vw,32px);line-height:1.5}
 .michi{list-style:none;margin-top:34px;border-top:1px solid rgba(34,30,27,.28)}
@@ -118,6 +118,8 @@ h1 small{display:block;font-size:.4em;line-height:1.5;letter-spacing:.12em;paddi
 .yomi{padding:0 22px 76px;background:var(--paper)}
 .yomi h2{font-size:clamp(23px,6.6vw,32px);line-height:1.5}
 .yomi p{max-width:31em;margin-top:16px}
+.yomi .toi{max-width:none;margin:0;padding:34px 0 76px;text-align:center;color:var(--shu);font:400 clamp(34px,11vw,72px)/1.3 var(--te)}
+.toi b{font-weight:400}
 .yomi rt{font-size:.55em;letter-spacing:.08em}
 .yomi figure{max-width:31em;margin-top:28px}
 .yomi dl{padding:4px;border:1px solid rgba(43,36,32,.38);background:#faf5ea;color:#2b2420;box-shadow:0 16px 24px -14px rgba(60,40,20,.4)}
@@ -166,10 +168,12 @@ footer a{padding:6px 0}
   .fumi{width:100%;margin:0}
   .fumi .in{font-size:21px}
   .fumi p b{font-size:clamp(15px,1.75vw,22px)}
-  .hiku{padding:130px 6vw 120px;display:grid;grid-template-columns:minmax(0,26em) auto;gap:8vw;justify-content:center;align-items:center}
+  .hiku{padding:130px 6vw 90px;display:grid;grid-template-columns:minmax(0,26em) auto;gap:8vw;justify-content:center;align-items:center}
   .hiraku{width:min(24vw,270px);margin:0}
-  .yomi{padding:0 6vw 110px;display:grid;grid-template-columns:minmax(0,20em) minmax(0,30em);gap:6vw;justify-content:center;align-items:center}
+  .yomi{padding:0 6vw 110px;display:grid;grid-template-columns:minmax(0,22em) minmax(0,30em);gap:6vw;justify-content:center;align-items:center}
   .yomi figure{margin-top:0}
+  .yomi h2{font-size:clamp(18px,2.3vw,30px)}
+  .yomi .toi{grid-column:1/-1;padding:0 0 30px;font-size:clamp(44px,6vw,84px)}
   .osame{padding:0 6vw 120px;display:grid;justify-content:center}
   .sando{padding:0 6vw 34px}
   .kotoba{padding:0 6vw 34px}
@@ -238,7 +242,7 @@ footer a{padding:6px 0}
 <section class="kuji">
   <div>
     <h2>言ノ葉みくじ</h2>
-    <p>恋・勝負・学問からひとつ。短い言葉をふたつ授かります。</p>
+    <p>恋・勝負・学問。和紙にしたためられた言葉を授かります。</p>
   </div>
   <ul class="fumi">
     <li style="background-image:url(assets/washi_koi.webp)"><b class="in">恋</b><p><b>言葉なくして　伝わるものあり</b><b>近くにある　愛でるがよし</b></p></li>
@@ -256,13 +260,14 @@ footer a{padding:6px 0}
       <li><b>三</b><span>玉を投げ入れると和紙がひらき、言葉があらわれます。</span></li>
     </ol>
   </div>
-  <video class="hiraku" src="assets/hiraku.mp4" poster="assets/hiraku_hajime.webp" width="480" height="1038" muted loop playsinline preload="none" aria-label="おみくじ玉を投げ入れると和紙がひらき、二つの言葉があらわれるところ"></video>
+  <video class="hiraku" src="assets/hiraku.mp4" poster="assets/hiraku_hajime.webp" width="480" height="1038" muted loop playsinline preload="none" aria-label="おみくじ玉を投げ入れると和紙がひらき、言葉があらわれるところ"></video>
 </section>
 
 <section class="yomi">
+  <p class="toi"><b>どんな意味？</b></p>
   <div>
-    <h2>祈りに寄せて<br>読み解かれる言葉</h2>
-    <p>参拝手帖に<ruby>祈ぎ言<rt>ねぎこと</rt></ruby>を記しておけば、授かったふたつの言葉があなたの祈りとともに読み解かれます。</p>
+    <h2>あなたの祈りに寄せて<br>読み解かれます</h2>
+    <p>参拝手帖に<ruby>祈ぎ言<rt>ねぎこと</rt></ruby>を記しておけば、授かった言葉に読み解きが添えられます。</p>
   </div>
   <figure>
     <dl>
