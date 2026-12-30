@@ -665,17 +665,29 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
   }, { once: true });
 
   /* 結び：印は題字と同じ4つだけ（季節に合うもの）。今日の節気は名前だけ伝える */
-  const L = {"sekki": ["小寒", "大寒", "立春", "雨水", "驚蟄", "春分", "清明", "穀雨", "立夏", "小滿", "芒種", "夏至", "小暑", "大暑", "立秋", "處暑", "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪", "冬至"], "sealLine": "今天參拜，會蓋上「{name}」的印章"};
+  const L = {"sekki": ["小寒", "大寒", "立春", "雨水", "驚蟄", "春分", "清明", "穀雨", "立夏", "小滿", "芒種", "夏至", "小暑", "大暑", "立秋", "處暑", "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪", "冬至"], "sealLine": "今天參拜，會蓋上「{name}」的印章", "seasonLine": "今天參拜，會蓋上當季的印章"};
   const sekkiDays = [[1,5,3],[1,20,3],[2,4,0],[2,19,0],[3,5,0],[3,20,0],[4,5,0],[4,20,0],[5,5,1],[5,21,1],[6,6,1],[6,21,1],
     [7,7,1],[7,23,1],[8,7,2],[8,23,2],[9,8,2],[9,23,2],[10,8,2],[10,23,2],[11,7,3],[11,22,3],[12,7,3],[12,22,3]];
-  const sekki = sekkiDays.map((d, i) => [d[0], d[1], L.sekki[i], d[2]]);
+  /* 節気の日は年によって一日ずれる。2026年から一年ずつ（0＝一日早い、1＝上の日のまま、2＝一日遅い） */
+  const zure = ('111111111111111101111111 111122112111112111122111 211111001001001000111100 110011011101101101111110 111011111101111101111111 ' +
+    '111122112111112111112111 211111001001001000111100 110011011101101101111110 111011111101111101111111 111122112111112111111111 ' +
+    '211111001001001000111100 110011011101101101111110 111011111101111101111111 111122112111112111111111 211111001001001000111100 ' +
+    '110011011101101101111110 111011111101111101111111 111122111111111111111111 211111001001001000111100 110011011001101100111110 ' +
+    '111011011101111101111111 111122111111111111111111 211111001001001000011100 110011011001101100111110 111011011101101101111111 ' +
+    '111122111111111111111111 211111001001001000011000 100011001001001100111110 111011011101101101111111 111112111111111111111111 ' +
+    '211111001000001000011000 100011001001001000111110 110011011101101101111111 111111111111111101111111 111111001000001000011000').split(' ');
   const now = new Date(), key = (now.getMonth() + 1) * 100 + now.getDate();
+  const year = zure[now.getFullYear() - 2026] || '1'.repeat(24);
+  const sekki = sekkiDays.map((d, i) => [d[0], d[1] + +year[i] - 1, L.sekki[i], d[2]]);
   let cur = sekki[sekki.length - 1];
   for (const k of sekki) if (k[0] * 100 + k[1] <= key) cur = k;
   const endSeal = document.getElementById('endSeal');
   endSeal.style.setProperty('--img', sealImg(beats[cur[3]][0]));
   endSeal.style.setProperty('--seal', `var(${beats[cur[3]][1]})`);
-  document.getElementById('sekki').textContent = L.sealLine.replace('{name}', cur[2]);
+  /* 節気の名で呼ばない日は、季節の印とだけ伝える */
+  const risshun = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 1, sekki[2][1])) / 864e5);
+  const nameless = key === 101 || key === 1123 || risshun === -1 || risshun === 87;
+  document.getElementById('sekki').textContent = nameless ? L.seasonLine : L.sealLine.replace('{name}', cur[2]);
   const press = () => { tilt(endSeal); endSeal.classList.remove('stamp'); void endSeal.offsetWidth; endSeal.classList.add('stamp'); };
   new IntersectionObserver((es, o) => es.forEach(e => {
     if (e.isIntersecting) { setTimeout(press, 700); o.disconnect(); }
