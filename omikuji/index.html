@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>スマホでおみくじ｜常世結神社</title>
+<meta name="description" content="スマホでお参りをして、恋・勝負・学問の言ノ葉みくじを引く。常世結神社のアプリです。はじめてのお参りの記念に、おみくじ玉を一枚お授けします。">
+<meta name="theme-color" content="#f8f7f4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="常世結神社">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="スマホでおみくじ｜常世結神社">
+<meta property="og:description" content="スマホでお参りをして、恋・勝負・学問の言ノ葉みくじを引く。常世結神社のアプリです。">
+<meta property="og:image" content="https://tokoyomusubi.com/assets/cm-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="assets/tegomin.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/juyosho.webp" as="image" fetchpriority="high">
+<script>
+/* 端末に合うストアだけを出す */
+(d => {
+  const ua = navigator.userAgent;
+  if (/Android/i.test(ua)) d.add('android');
+  else if (/iPhone|iPad|iPod/i.test(ua)) d.add('ios');
+})(document.documentElement.classList);
+</script>
+<style>
+@font-face{font-family:Tegomin;src:url(assets/tegomin.woff) format("woff");font-display:swap}
+:root{
+  --sky:#f8f7f4; --paper:#efeae0; --ink:#221e1b; --shu:#a13023;
+  --ai:#0d1428; --light:#fbf6ea;
+  --te:Tegomin,"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;
+  --min:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP","Noto Serif JP",serif;
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.95 var(--min);letter-spacing:.03em;overflow-wrap:anywhere;word-break:auto-phrase;line-break:strict}
+img{display:block;max-width:100%;height:auto}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.4em;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--shu);outline-offset:4px}
+h1,h2{font-family:var(--te);font-weight:400}
+.nb{display:inline-block}
+
+/* 授与所が、上から紙に溶ける */
+.sora{position:relative;height:100svh;min-height:560px;max-height:1100px;overflow:hidden;background:var(--sky)}
+.yashiro{position:absolute;left:50%;bottom:-11svh;width:max(100%,calc(76svh * .75));aspect-ratio:3/4;transform:translateX(-50%);
+  background:url(assets/juyosho.webp) center/cover;
+  -webkit-mask-image:linear-gradient(transparent 2%,#000 30%);mask-image:linear-gradient(transparent 2%,#000 30%)}
+.sora::after{content:"";position:absolute;inset:auto 0 0;height:176px;
+  background:linear-gradient(to top,var(--paper) 44%,rgba(239,234,224,.72) 66%,transparent)}
+.na{position:absolute;left:10px;top:max(12px,env(safe-area-inset-top));padding:12px;z-index:2}  /* 余白ごと押せる */
+.na img{width:clamp(25px,7vw,34px)}
+.fuda{position:absolute;right:20px;top:max(20px,env(safe-area-inset-top));z-index:2;writing-mode:vertical-rl;display:flex;flex-direction:column}
+h1{line-height:1.12;font-size:clamp(46px,min(18vw,9svh),92px)}
+h1 small{display:block;font-size:.4em;line-height:1.5;letter-spacing:.12em;padding-top:.15em}
+.fuda p{font-size:clamp(12.5px,min(3.5vw,2.1svh),16px);line-height:2;letter-spacing:.1em;margin-right:.7em;padding-top:.4em}
+.te{position:absolute;inset:auto 22px max(22px,env(safe-area-inset-bottom));z-index:2}
+.kinen{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:15px;line-height:1.6;text-decoration:none}
+.kinen i{font-style:normal;white-space:nowrap}
+.kinen img{flex:none;width:40px;filter:drop-shadow(0 0 1px rgba(60,40,20,.65)) drop-shadow(0 3px 4px rgba(34,30,27,.35))}
+.kinen>span{font-size:clamp(12.5px,3.5vw,1em);text-decoration:underline;text-decoration-color:rgba(161,48,35,.55);text-underline-offset:.5em;color:var(--shu)}
+
+.mise{display:flex;gap:10px}
+.mise a{flex:1;min-height:56px;display:grid;place-content:center;text-align:center;background:var(--ink);color:var(--light);
+  text-decoration:none;font-size:16.5px;letter-spacing:.02em;line-height:1.3;white-space:nowrap;transition:background .3s}
+.mise a:hover{background:#443a33}
+.ios .play,.android .apple{display:none}
+
+/* 言ノ葉みくじ：実際の和紙と言葉 */
+.kuji{padding:84px 22px 0;background:var(--paper)}
+.kuji h2{font-size:clamp(32px,9.2vw,46px);line-height:1.35}
+.kuji>div>p{max-width:31em;margin-top:14px}
+.fumi{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2.6vw,20px);max-width:560px;margin:34px auto 0}
+.fumi li{position:relative;aspect-ratio:1/2.75;background:center/cover;box-shadow:0 1px 2px rgba(60,40,20,.25),0 16px 22px -10px rgba(60,40,20,.38)}
+.fumi li:nth-child(2){transform:translateY(16px)}
+.fumi .in{position:absolute;left:50%;top:5%;transform:translateX(-50%);writing-mode:horizontal-tb;font:400 clamp(15px,4.4vw,22px)/1 var(--te);color:#fdf6ec;background:var(--shu);padding:.32em .3em;border-radius:3px;white-space:nowrap}
+.fumi p b{position:absolute;writing-mode:vertical-rl;white-space:nowrap;font:400 clamp(13.5px,4.3vw,23px)/1 var(--te);letter-spacing:.02em;color:#333}
+.fumi p b:first-child{right:24%;top:18%}
+.fumi p b:last-child{left:24%;bottom:6%}
+
+/* 引くまで */
+.hiku{padding:76px 22px 84px;background:var(--paper)}
+.naka{max-width:31em}
+.naka h2{font-size:clamp(23px,6.6vw,32px);line-height:1.5}
+.michi{list-style:none;margin-top:34px;border-top:1px solid rgba(34,30,27,.28)}
+.michi li{display:grid;grid-template-columns:2.4em 1fr;padding:15px 0;border-bottom:1px solid rgba(34,30,27,.16);line-height:1.8}
+.michi b{font:400 23px/1.25 var(--te);color:var(--shu)}
+/* ひらくところ：アプリの実際の画面 */
+.hiraku{display:block;width:min(62vw,250px);height:auto;margin:44px auto 0;object-fit:cover;box-shadow:0 2px 4px rgba(60,40,20,.25),0 22px 34px -14px rgba(60,40,20,.5)}
+/* ご自身で奉納される方へ：控えめに */
+.osame{padding:0 22px 92px;background:var(--paper)}
+.hoka{max-width:39em;font-size:13px;line-height:1.7;color:#5f574f}
+.hoka ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.hoka li{display:flex;align-items:center;gap:clamp(8px,3vw,14px)}
+.hoka img{flex:none;width:auto;height:clamp(52px,17vw,70px);filter:drop-shadow(0 1px 1px rgba(60,40,20,.25)) drop-shadow(0 5px 7px rgba(60,40,20,.2))}
+.hoka b{white-space:nowrap;font:400 clamp(16px,4.8vw,18px)/1.5 var(--te);color:var(--ink)}
+.hoka .tsuki{grid-column:1/-1;margin-top:6px}
+.hoka .tsuki img{height:46px;margin:0 clamp(1px,.8vw,8px)}
+.hoka .tsuki b{display:block}
+
+/* 読み解き：アプリの読み解きの紙と同じ組み */
+.yomi{padding:0 22px 76px;background:var(--paper)}
+.yomi h2{font-size:clamp(23px,6.6vw,32px);line-height:1.5}
+.yomi p{max-width:31em;margin-top:16px}
+.yomi rt{font-size:.55em;letter-spacing:.08em}
+.yomi figure{max-width:31em;margin-top:28px}
+.yomi dl{padding:4px;border:1px solid rgba(43,36,32,.38);background:#faf5ea;color:#2b2420;box-shadow:0 16px 24px -14px rgba(60,40,20,.4)}
+.yomi dl>div{display:grid;grid-template-columns:32px 1fr;border:solid rgba(43,36,32,.38);border-width:0 1px 1px}
+.yomi dl>div:first-child{border-top-width:1px}
+.yomi dt{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;padding:14px 0;background:rgba(111,138,98,.15);font:400 14px/32px var(--te);letter-spacing:.1em;white-space:nowrap}
+.yomi dd{align-self:center;padding:14px;font:400 15.5px/1.8 var(--te);letter-spacing:0;word-break:normal}
+.yomi figcaption{margin-top:14px;font-size:13px;line-height:1.7;color:#5f574f}
+
+/* 結び：鳥居の前（アプリを開いて最初に立つ場所） */
+.sando{position:relative;min-height:max(100svh,800px);display:flex;flex-direction:column;justify-content:flex-end;color:var(--light);background:linear-gradient(var(--paper) 2px,var(--ai) 2px);padding:0 22px 26px;overflow:hidden}
+.sando::before{content:"";position:absolute;inset:0 0 auto;margin:0 auto;height:560px;background:url(assets/torii.webp) 50% 30%/cover;
+  -webkit-mask-image:linear-gradient(transparent,#000 24%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 60%,transparent)}
+.sando::after{content:"";position:absolute;inset:0 0 auto;height:24%;background:linear-gradient(var(--paper),transparent)}
+.sando>*{position:relative;z-index:1}
+.sando h2{font-size:clamp(29px,8.3vw,46px);line-height:1.42;margin-bottom:.4em}
+.sando .mise{margin:28px 0 44px}
+.sando .mise a{background:var(--light);color:var(--ink)}
+.sando .mise a:hover{background:#fff}
+footer{font-size:13px;color:#c3c6d1;display:flex;flex-wrap:wrap;gap:6px 20px}
+footer a{padding:6px 0}
+
+/* 縦のタブレット：屋根が題字にかからない高さまで、社を下げる */
+@media (min-width:600px) and (max-width:859px) and (orientation:portrait){
+  .yashiro{bottom:-22svh}
+}
+@media (min-width:860px),(min-width:560px) and (orientation:landscape){
+  .sora{min-height:640px}
+  .yashiro{left:auto;right:0;transform:none;bottom:0;width:58vw;height:100%;aspect-ratio:auto;background-position:50% 48%;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 34%);mask-image:linear-gradient(to right,transparent,#000 34%)}
+  .sora::after{height:110px;background:linear-gradient(to top,var(--paper),transparent)}
+  .na{left:calc(6vw - 12px);top:calc(12svh - 12px)}
+  .na img{width:40px}
+  .fuda{right:auto;left:calc(6vw + 100px);top:12svh}
+  h1{font-size:min(14svh,9.5vw)}
+  .fuda p{font-size:17px;margin-right:1.6em}
+  .te{left:6vw;right:auto;bottom:7svh;width:380px}
+  .kuji{display:grid;grid-template-columns:minmax(0,22em) minmax(0,520px);gap:7vw;justify-content:center;align-items:center;padding:120px 6vw 0}
+  .fumi{width:100%;margin:0}
+  .fumi .in{font-size:21px}
+  .fumi p b{font-size:clamp(15px,1.75vw,22px)}
+  .hiku{padding:130px 6vw 120px;display:grid;grid-template-columns:minmax(0,26em) auto;gap:8vw;justify-content:center;align-items:center}
+  .hiraku{width:min(24vw,270px);margin:0}
+  .yomi{padding:0 6vw 110px;display:grid;grid-template-columns:minmax(0,20em) minmax(0,30em);gap:6vw;justify-content:center;align-items:center}
+  .yomi figure{margin-top:0}
+  .osame{padding:0 6vw 120px;display:grid;justify-content:center}
+  .sando{padding:0 6vw 34px}
+  .sando::before{left:auto;right:4vw;width:min(56vw,620px);height:100%;background-position:50% 20%;
+    -webkit-mask:linear-gradient(transparent,#000 26%,#000 62%,transparent 96%),linear-gradient(to right,transparent,#000 30%,#000 70%,transparent);-webkit-mask-composite:source-in;
+    mask:linear-gradient(transparent,#000 26%,#000 62%,transparent 96%),linear-gradient(to right,transparent,#000 30%,#000 70%,transparent);mask-composite:intersect}
+  .sando .mise{width:380px}
+}
+/* 横にしたスマホ：一画面に題字と入口を収める */
+@media (min-width:560px) and (max-height:560px) and (orientation:landscape){
+  .sora{min-height:300px}
+  .na{top:6px}
+  .na img{width:29px}
+  .fuda{left:auto;right:58vw;top:14px}
+  .fuda p{font-size:clamp(11px,3.5svh,13px);line-height:1.9;margin-right:.8em;padding-top:.2em}
+  .te{bottom:14px;width:42vw}
+  .kinen{margin-bottom:8px;font-size:14px}
+  .kinen img{width:30px}
+  .mise a{min-height:46px;font-size:14px}
+  .sando h2{font-size:26px}
+  .kuji{padding:60px 6vw 0;gap:5vw}
+  .fumi p b{font-size:clamp(11px,1.65vw,15px)}
+  .fumi .in{font-size:14px}
+  .hiku{padding:70px 6vw 60px}
+  .hiraku{width:auto;height:88svh}
+  .sando{min-height:max(100svh,480px)}
+}
+/* パソコン：手元のスマホで開けるQR（公式サイトと同じ出し方） */
+.qr{display:none}
+@media (min-width:900px) and (hover:hover){
+  .mise a{position:relative}
+  .qr{display:block;position:absolute;left:50%;bottom:calc(100% + 12px);width:120px;height:120px;max-width:none;padding:4px;background:#fff;z-index:5;
+    box-shadow:0 8px 24px rgba(34,30,27,.22);opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .3s,transform .3s var(--ease),visibility .3s}
+  .mise a:hover .qr,.mise a:focus-visible .qr{opacity:1;visibility:visible;transform:translate(-50%,0)}
+}
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="sora">
+  <div class="yashiro" role="img" aria-label="常世結神社の授与所"></div>
+  <a class="na" href="https://tokoyomusubi.com/ja/"><img src="assets/title_tate.webp" width="107" height="605" alt="常世結神社 公式サイト"></a>
+  <div class="fuda">
+    <h1><small>スマホで</small>おみくじ</h1>
+    <p>祈りのあとに授かる言葉</p>
+  </div>
+  <div class="te">
+    <a class="kinen" href="#hiku"><img src="assets/tama.webp" width="122" height="121" alt=""><span>はじめてのお参りの記念に一枚</span></a>
+    <div class="mise">
+      <a class="apple" href="https://apps.apple.com/app/id6756700198">App Storeで入手<img class="qr" src="assets/app-store-qr.svg" width="120" height="120" alt="" loading="lazy"></a>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.dicepixel.shrine_jp">Google Playで入手<img class="qr" src="assets/google-play-qr.svg" width="120" height="120" alt="" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section class="kuji">
+  <div>
+    <h2>言ノ葉みくじ</h2>
+    <p>恋・勝負・学問からひとつ。短い言葉をふたつ授かります。</p>
+  </div>
+  <ul class="fumi">
+    <li style="background-image:url(assets/washi_koi.webp)"><b class="in">恋</b><p><b>言葉なくして　伝わるものあり</b><b>近くにある　愛でるがよし</b></p></li>
+    <li style="background-image:url(assets/washi_shobu.webp)"><b class="in">勝負</b><p><b>勝機は静かに　訪れる</b><b>構えは整う　あとは呼吸</b></p></li>
+    <li style="background-image:url(assets/washi_gakumon.webp)"><b class="in">学問</b><p><b>問い立ちて　道ひらく</b><b>今日の種　やがて芽吹く</b></p></li>
+  </ul>
+</section>
+
+<section class="hiku" id="hiku">
+  <div class="naka">
+    <h2>はじめの一枚は<br>お参りの記念に</h2>
+    <ol class="michi">
+      <li><b>一</b><span>まず一度お参りを。記念の「おみくじ玉」を一枚、無料でお授けします。</span></li>
+      <li><b>二</b><span>授与所の「言ノ葉みくじ」で、<span class="nb">恋・勝負・学問</span>から選びます。</span></li>
+      <li><b>三</b><span>玉を投げ入れると和紙がひらき、言葉があらわれます。</span></li>
+    </ol>
+  </div>
+  <video class="hiraku" src="assets/hiraku.mp4" poster="assets/hiraku_hajime.webp" width="480" height="1038" muted loop playsinline preload="none" aria-label="おみくじ玉を投げ入れると和紙がひらき、二つの言葉があらわれるところ"></video>
+</section>
+
+<section class="yomi">
+  <div>
+    <h2>祈りに寄せて<br>読み解かれる言葉</h2>
+    <p>参拝手帖に<ruby>祈ぎ言<rt>ねぎこと</rt></ruby>を記しておけば、授かったふたつの言葉があなたの祈りとともに読み解かれます。</p>
+  </div>
+  <figure>
+    <dl>
+      <div><dt>あなたの祈り・願い</dt><dd>試験の日に落ち着いて臨めますように</dd></div>
+      <div><dt>おみくじ</dt><dd>静かなる時　言葉沁みる<br>急がぬ歩み　遠く至る</dd></div>
+      <div><dt>読み解き</dt><dd>この神示（みしめし）は、試験の日を静かな心で迎えたいというあなたの祈りに、そっと寄り添っています。急がぬ歩みが遠くへ至るように、重ねてきた学びは目に見えないところで根を張っています。静かなる時にこそ、言葉は深く沁みていくもの。願う落ち着きは、もうあなたの内に芽生えはじめているのでしょう。</dd></div>
+    </dl>
+    <figcaption>読み解きの一例です。どう受けとるかは、あなたの心のままに。</figcaption>
+  </figure>
+</section>
+
+<section class="osame">
+    <div class="hoka">
+      <p>ご自身で奉納される方へ<br>五縁玉を納めたお参りのあとにおみくじ玉も授かります。</p>
+      <ul>
+        <li><img src="assets/fukuro_ii.webp" width="240" height="269" alt="" loading="lazy"><b>いい五縁</b></li>
+        <li><img src="assets/fukuro_yoi.webp" width="209" height="300" alt="" loading="lazy"><b>よい五縁</b></li>
+        <li class="tsuki"><img src="assets/goen.webp" width="126" height="126" alt="" loading="lazy"><span><b>月結び</b>月ごとの会員に五縁玉をお届けします</span></li>
+      </ul>
+    </div>
+</section>
+
+<section class="sando">
+  <h2><span class="nb">鳥居の前で</span><span class="nb">お待ちしています</span></h2>
+  <p>来たいときに訪れ、心を向け、<span class="nb">また日々へと帰る。</span></p>
+  <div class="mise">
+    <a class="apple" href="https://apps.apple.com/app/id6756700198">App Storeで入手<img class="qr" src="assets/app-store-qr.svg" width="120" height="120" alt="" loading="lazy"></a>
+    <a class="play" href="https://play.google.com/store/apps/details?id=com.dicepixel.shrine_jp">Google Playで入手<img class="qr" src="assets/google-play-qr.svg" width="120" height="120" alt="" loading="lazy"></a>
+  </div>
+  <footer>
+    <a href="https://tokoyomusubi.com/ja/">公式サイト</a>
+  </footer>
+</section>
+</main>
+<script>
+/* 見えている間だけ流す。動きを減らす設定や、自動で流せない端末では、押して見られるようにする */
+(v => {
+  const tomeru = () => { v.controls = true; };
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { v.poster = 'assets/hiraku_owari.webp'; tomeru(); return; }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(tomeru); else v.pause(); }, {threshold: .35}).observe(v);
+})(document.querySelector('.hiraku'));
+</script>
+</body>
+</html>

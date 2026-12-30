@@ -97,15 +97,16 @@ h1 small{display:block;font-size:.31em;line-height:1.5;letter-spacing:.12em;padd
 /* 参拝手帖 */
 .techo{padding:0 22px 92px;background:var(--paper)}
 .gift-over .techo{padding-top:84px}
-.techo>div{display:flex;align-items:center;gap:22px;max-width:31em}
-.techo img{flex:none;width:clamp(104px,32vw,150px);border-radius:2px;box-shadow:0 10px 22px -8px rgba(60,40,20,.45)}
+.techo figure{display:flex;align-items:flex-start;justify-content:center;gap:20px;max-width:31em;margin-top:32px}
+.techo img{flex:none;width:clamp(96px,34vw,150px);border-radius:2px;box-shadow:0 10px 22px -8px rgba(60,40,20,.45)}
+.techo img+img{width:clamp(150px,50vw,200px)}
 .techo h2{font-size:clamp(23px,6.6vw,32px);line-height:1.5}
-.techo p{max-width:31em;margin-top:26px}
+.techo p{max-width:31em;margin-top:16px}
 .techo rt{font-size:.55em;letter-spacing:.08em}
 
-/* 結び：参道へ */
+/* 結び：鳥居の前（アプリを開いて最初に立つ場所） */
 .sando{position:relative;min-height:max(100svh,800px);display:flex;flex-direction:column;justify-content:flex-end;color:var(--light);background:linear-gradient(var(--paper) 2px,var(--ai) 2px);padding:0 22px 26px;overflow:hidden}
-.sando::before{content:"";position:absolute;inset:0 0 auto;margin:0 auto;height:560px;background:url(assets/sando.webp) 50% 60%/cover;
+.sando::before{content:"";position:absolute;inset:0 0 auto;margin:0 auto;height:560px;background:url(assets/torii.webp) 50% 30%/cover;
   -webkit-mask-image:linear-gradient(transparent,#000 24%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 60%,transparent)}
 .sando::after{content:"";position:absolute;inset:0 0 auto;height:24%;background:linear-gradient(var(--paper),transparent)}
 .sando>*{position:relative;z-index:1}
@@ -136,12 +137,15 @@ footer a{padding:6px 0}
   .tsutsumi img{width:300px}
   .naka>p:first-child{margin-top:0}
   .gift{padding-bottom:90px}
-  .techo{padding:0 6vw 130px;display:grid;grid-template-columns:auto minmax(0,24em);gap:5vw;justify-content:center;align-items:center}
+  .techo{padding:0 6vw 130px;display:grid;grid-template-columns:auto minmax(0,24em);gap:22px 5vw;justify-content:center}
   .gift-over .techo{padding-top:130px}
-  .techo img{width:170px}
-  .techo p{margin-top:0}
+  .techo figure{grid-row:1/3;margin:0;gap:28px}
+  .techo h2{align-self:end}
+  .techo p{align-self:start;margin-top:0}
   .sando{padding:0 6vw 34px}
-  .sando::before{height:100%;right:-26%;background-position:50% 58%;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 50%,rgba(0,0,0,.25));mask-image:linear-gradient(transparent,#000 30%,#000 50%,rgba(0,0,0,.25))}
+  .sando::before{left:auto;right:4vw;width:min(56vw,620px);height:100%;background-position:50% 20%;
+    -webkit-mask:linear-gradient(transparent,#000 26%,#000 62%,transparent 96%),linear-gradient(to right,transparent,#000 30%,#000 70%,transparent);-webkit-mask-composite:source-in;
+    mask:linear-gradient(transparent,#000 26%,#000 62%,transparent 96%),linear-gradient(to right,transparent,#000 30%,#000 70%,transparent);mask-composite:intersect}
   .sando .mise{width:380px}
 }
 /* 横にしたスマホ：一画面に題字と入口を収める */
@@ -213,8 +217,12 @@ footer a{padding:6px 0}
 </section>
 
 <section class="techo">
-  <div><img src="assets/techo.webp" width="427" height="512" alt="" loading="lazy"><h2>あなたの祈りを<br>参拝手帖に</h2></div>
-  <p>はじめてのお参りのあとに、どなたにもお渡ししています。<br><ruby>祈ぎ言<rt>ねぎこと</rt></ruby>として添えておけば、お参りした日の頁に綴られていきます。納めた五縁の名も同じ頁に。</p>
+  <h2>あなたの祈りを<br>参拝手帖に</h2>
+  <p>はじめてのお参りのあとに、どなたにもお渡ししています。<br><ruby>祈ぎ言<rt>ねぎこと</rt></ruby>として添えておけば、お参りの終わりに印を押した頁へ綴られていきます。納めた五縁の名も同じ頁に。</p>
+  <figure>
+    <img src="assets/techo.webp" width="427" height="512" alt="" loading="lazy">
+    <img src="assets/negigoto.webp" width="582" height="1260" alt="元日の印が押された祈ぎ言の頁。家族みんなが健やかに過ごせますように" loading="lazy">
+  </figure>
 </section>
 
 <section class="sando">
