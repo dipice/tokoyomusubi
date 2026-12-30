@@ -106,7 +106,7 @@ h1 small{display:block;font-size:.31em;line-height:1.5;letter-spacing:.12em;padd
 
 /* 結び：鳥居の前（アプリを開いて最初に立つ場所） */
 .sando{position:relative;min-height:max(100svh,800px);display:flex;flex-direction:column;justify-content:flex-end;color:var(--light);background:linear-gradient(var(--paper) 2px,var(--ai) 2px);padding:0 22px 26px;overflow:hidden}
-.sando::before{content:"";position:absolute;inset:0 0 auto;margin:0 auto;height:560px;background:url(assets/torii.webp) 50% 30%/cover;
+.sando::before{content:"";position:absolute;inset:0 0 auto;margin:0 auto;width:min(100%,max(600px,58svh));aspect-ratio:3/4;min-height:560px;background:url(assets/torii.webp) 50% 30%/cover;
   -webkit-mask-image:linear-gradient(transparent,#000 24%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 60%,transparent)}
 .sando::after{content:"";position:absolute;inset:0 0 auto;height:24%;background:linear-gradient(var(--paper),transparent)}
 .sando>*{position:relative;z-index:1}
@@ -133,20 +133,30 @@ footer a{padding:6px 0}
   .fuda p{font-size:17px;margin-right:1.6em}
   .te{left:6vw;right:auto;bottom:7svh;width:380px}
   .gift{display:grid;grid-template-columns:auto minmax(0,31em);gap:8vw;justify-content:center;align-items:center;padding:130px 6vw}
-  .tsutsumi{gap:46px;max-width:none}
-  .tsutsumi img{width:300px}
+  .tsutsumi{gap:clamp(16px,3.6vw,46px);max-width:none}
+  .tsutsumi img{width:clamp(120px,23.5vw,300px)}
   .naka>p:first-child{margin-top:0}
   .gift{padding-bottom:90px}
   .techo{padding:0 6vw 130px;display:grid;grid-template-columns:auto minmax(0,24em);gap:22px 5vw;justify-content:center}
   .gift-over .techo{padding-top:130px}
-  .techo figure{grid-row:1/3;margin:0;gap:28px}
+  .techo figure{grid-row:1/3;margin:0;gap:clamp(16px,2.2vw,28px)}
+  .techo img{width:clamp(88px,11.7vw,150px)}
+  .techo img+img{width:clamp(140px,15.6vw,200px)}
   .techo h2{align-self:end}
   .techo p{align-self:start;margin-top:0}
   .sando{padding:0 6vw 34px}
-  .sando::before{left:auto;right:4vw;width:min(56vw,620px);height:100%;background-position:50% 20%;
-    -webkit-mask:linear-gradient(transparent,#000 26%,#000 62%,transparent 96%),linear-gradient(to right,transparent,#000 30%,#000 70%,transparent);-webkit-mask-composite:source-in;
-    mask:linear-gradient(transparent,#000 26%,#000 62%,transparent 96%),linear-gradient(to right,transparent,#000 30%,#000 70%,transparent);mask-composite:intersect}
-  .sando .mise{width:380px}
+}
+/* 鳥居の前：幅に余りが出たら写真の左右を溶かし、横長の画面では右へ寄せる */
+@media (min-width:480px) and (orientation:portrait){.sando{min-height:max(100svh,920px)}}
+@media (min-width:600px){
+  .sando::before{--tate:linear-gradient(transparent,#000 24%,#000 60%,transparent);--yoko:linear-gradient(to right,transparent,#000 26%,#000 74%,transparent);
+    -webkit-mask:var(--tate) no-repeat,var(--yoko) no-repeat;-webkit-mask-composite:source-in;mask:var(--tate) no-repeat,var(--yoko) no-repeat;mask-composite:intersect}
+}
+@media (min-width:560px) and (orientation:landscape){
+  .sando::before{inset:auto 4vw 0 auto;width:auto;height:min(100svh,75vw);min-height:0}
+  .sando h2{max-width:50vw;font-size:min(46px,4.6vw)}
+  .sando p{max-width:42vw}
+  .sando .mise{width:min(380px,50vw)}
 }
 /* 横にしたスマホ：一画面に題字と入口を収める */
 @media (min-width:560px) and (max-height:560px) and (orientation:landscape){
