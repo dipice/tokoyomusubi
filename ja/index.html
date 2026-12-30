@@ -65,6 +65,12 @@ a{color:inherit}
 @media (max-height:700px){.hero{gap:2.4vh}.hero .phone{height:32vh}.hero .cue{height:24px;bottom:calc(10px + var(--gap))}}
 @media (max-height:640px){.hero{gap:2vh}.hero .phone{height:30vh}}
 .first.on .hero{pointer-events:none}
+/* 初詣のお年玉への案内（2027-01-15まで） */
+.toshidama{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;z-index:6;display:flex;align-items:center;gap:.6em;padding:.45em .5em;
+  font-size:12px;letter-spacing:.06em;line-height:1.5;color:var(--shu);text-decoration:none}
+.toshidama[hidden]{display:none}
+.toshidama img{width:22px;height:auto;transform:rotate(-5deg);filter:drop-shadow(0 0 1px rgba(60,40,20,.6)) drop-shadow(0 2px 3px rgba(34,30,27,.3))}
+.toshidama span{border-bottom:1px solid rgba(179,53,43,.5)}
 .langpick{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:6;font-size:12px;color:var(--ink-soft);
   font-family:"Hiragino Mincho ProN","Yu Mincho",Georgia,serif;letter-spacing:.06em}
 .langpick summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.45em;padding:.45em .7em;border-radius:2px;
@@ -148,6 +154,7 @@ a{color:inherit}
   .hero .phone{height:62svh}
   .hero .title{width:44vw}
   .hero .cue{display:none}
+  .toshidama{left:auto;right:116px}
 }
 
 /* ───────── 場面（鳥居・参道・授与所・拝殿） ───────── */
@@ -380,6 +387,8 @@ html.th .latin,html.th .yomi{font-family:"Iowan Old Style",Palatino,Georgia,seri
 <section class="scene first" data-track data-on=".27">
   <div class="stage">
     <header class="hero">
+    <a class="toshidama fade" href="../hatsumode/" hidden><img src="../hatsumode/assets/fukuro.webp" alt="" width="520" height="578"><span>初詣のお年玉を授与しています</span></a>
+    <script>if (Date.now() < Date.parse('2027-01-16T00:00:00+09:00')) document.querySelector('.toshidama').hidden = false;</script>
     <details class="langpick fade">
       <summary aria-label="Language"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.800 0 18M12 3c-3 3.200-3 14.800 0 18"/></g></svg><span>日本語</span></summary>
       <nav class="langlist" aria-label="Language"><a href="../" lang="en" data-lang="en">English</a><a href="../ja/" lang="ja" data-lang="ja" aria-current="page">日本語</a><a href="../zh-TW/" lang="zh-Hant" data-lang="zh-TW">繁體中文</a><a href="../id/" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../es/" lang="es" data-lang="es">Español</a><a href="../th/" lang="th" data-lang="th">ไทย</a><a href="../de/" lang="de" data-lang="de">Deutsch</a><a href="../fr/" lang="fr" data-lang="fr">Français</a><a href="../pl/" lang="pl" data-lang="pl">Polski</a><a href="../pt/" lang="pt" data-lang="pt">Português</a><a href="../ms/" lang="ms" data-lang="ms">Bahasa Melayu</a></nav>
