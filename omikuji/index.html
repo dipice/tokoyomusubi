@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tokoyomusubi.com/omikuji/">
+<link rel="alternate" hreflang="en" href="https://tokoyomusubi.com/omikuji/en/">
+<link rel="alternate" hreflang="ja" href="https://tokoyomusubi.com/omikuji/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tokoyomusubi.com/omikuji/zh-TW/">
+<link rel="alternate" hreflang="id" href="https://tokoyomusubi.com/omikuji/id/">
+<link rel="alternate" hreflang="es" href="https://tokoyomusubi.com/omikuji/es/">
+<link rel="alternate" hreflang="th" href="https://tokoyomusubi.com/omikuji/th/">
+<link rel="alternate" hreflang="de" href="https://tokoyomusubi.com/omikuji/de/">
+<link rel="alternate" hreflang="fr" href="https://tokoyomusubi.com/omikuji/fr/">
+<link rel="alternate" hreflang="pl" href="https://tokoyomusubi.com/omikuji/pl/">
+<link rel="alternate" hreflang="pt" href="https://tokoyomusubi.com/omikuji/pt/">
+<link rel="alternate" hreflang="ms" href="https://tokoyomusubi.com/omikuji/ms/">
+<link rel="alternate" hreflang="x-default" href="https://tokoyomusubi.com/omikuji/en/">
 <title>スマホでおみくじ｜常世結神社</title>
 <meta name="description" content="スマホでお参りをして、恋・勝負・学問の言ノ葉みくじを引く。常世結神社のアプリです。はじめてのお参りの記念に、おみくじ玉を一枚お授けします。">
 <meta name="theme-color" content="#f8f7f4">
@@ -127,6 +139,13 @@ h1 small{display:block;font-size:.4em;line-height:1.5;letter-spacing:.12em;paddi
 .sando .mise a:hover{background:#fff}
 footer{font-size:13px;color:#c3c6d1;display:flex;flex-wrap:wrap;gap:6px 20px}
 footer a{padding:6px 0}
+/* 言語の切り替え：いちばん下に控えめに */
+.kotoba{background:var(--ai);padding:0 22px max(30px,env(safe-area-inset-bottom))}
+.kotoba ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 20px;padding-top:14px;border-top:1px solid rgba(251,246,234,.16);font:13px/1.5 "Iowan Old Style",Palatino,Georgia,"Noto Serif","Hiragino Mincho ProN","Songti TC","Noto Serif Thai",Thonburi,serif;letter-spacing:.01em;color:#c3c6d1}
+.kotoba a,.kotoba span{display:block;padding:9px 0}
+.kotoba a{text-decoration:none}
+.kotoba a:hover{text-decoration:underline}
+.kotoba span{color:#8a8fa3}
 
 /* 縦のタブレット：屋根が題字にかからない高さまで、社を下げる */
 @media (min-width:600px) and (max-width:859px) and (orientation:portrait){
@@ -153,6 +172,7 @@ footer a{padding:6px 0}
   .yomi figure{margin-top:0}
   .osame{padding:0 6vw 120px;display:grid;justify-content:center}
   .sando{padding:0 6vw 34px}
+  .kotoba{padding:0 6vw 34px}
 }
 /* 鳥居の前：幅に余りが出たら写真の左右を溶かし、横長の画面では右へ寄せる */
 @media (min-width:480px) and (orientation:portrait){.sando{min-height:max(100svh,920px)}}
@@ -276,6 +296,21 @@ footer a{padding:6px 0}
     <a href="https://tokoyomusubi.com/ja/">公式サイト</a>
   </footer>
 </section>
+<nav class="kotoba" aria-label="言語">
+  <ul>
+    <li><a href="en/" lang="en" hreflang="en">English</a></li>
+    <li><span lang="ja" aria-current="page">日本語</span></li>
+    <li><a href="zh-TW/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+    <li><a href="id/" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+    <li><a href="es/" lang="es" hreflang="es">Español</a></li>
+    <li><a href="th/" lang="th" hreflang="th">ไทย</a></li>
+    <li><a href="de/" lang="de" hreflang="de">Deutsch</a></li>
+    <li><a href="fr/" lang="fr" hreflang="fr">Français</a></li>
+    <li><a href="pl/" lang="pl" hreflang="pl">Polski</a></li>
+    <li><a href="pt/" lang="pt" hreflang="pt">Português</a></li>
+    <li><a href="ms/" lang="ms" hreflang="ms">Bahasa Melayu</a></li>
+  </ul>
+</nav>
 </main>
 <script>
 /* 見えている間だけ流す。動きを減らす設定や、自動で流せない端末では、押して見られるようにする */
